@@ -4,16 +4,24 @@
   "description": "DPDP Guard Server SDK (Node/TypeScript) - typed API client, consent gate, token broker, webhook verifier",
   "main": "dist/index.js",
   "scripts": {
+    "codegen": "node scripts/codegen.mjs",
+    "postinstall": "node scripts/codegen.mjs",
     "test": "vitest run",
-    "build": "tsc -p ."
+    "build": "npm run codegen && tsc -p .",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "types": "dist/index.d.ts",
+  "files": ["dist"],
   "devDependencies": {
+    "@types/node": "^24.13.3",
     "typescript": "^7.0.2",
     "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "@dpdpguard/contract": "^0.2.0"
   }
 }

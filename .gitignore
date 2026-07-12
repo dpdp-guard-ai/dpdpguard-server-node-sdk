@@ -83,6 +83,10 @@ out
 dist
 .output
 
+# Regenerated from @dpdpguard/contract's openapi/v1.yaml by scripts/codegen.mjs
+# (postinstall / npm run codegen / npm run build) — never hand-edited.
+src/generated/
+
 # Gatsby files
 .cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
