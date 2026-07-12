@@ -1,4 +1,4 @@
-# dpdpguard-server-sdk
+# dpdpguard-server-node-sdk
 
 DPDP Guard Server SDK (Node/TypeScript) — typed API client, consent gate,
 token broker helper, and webhook signature verifier over DPDP Guard's public
