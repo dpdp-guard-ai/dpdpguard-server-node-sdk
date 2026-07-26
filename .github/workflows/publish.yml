@@ -1,0 +1,53 @@
+name: Publish @dpdpguard/server
+
+# Trusted publishing (OIDC) to npm — no NPM_TOKEN secret needed. Requires a
+# one-time setup step on npmjs.com under @dpdpguard/server's Settings >
+# Trusted Publisher: Publisher=GitHub Actions, Organization/user=dpdp-guard-ai,
+# Repository=dpdpguard-server-node-sdk, Workflow filename=publish.yml.
+#
+# Triggers: manually (workflow_dispatch) or by pushing a tag matching v*
+# (e.g. `git tag v1.0.0 && git push origin v1.0.0`).
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      # Required for npm's OIDC trusted-publisher exchange.
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm install
+
+      # Trusted publishing requires npm >= 11.5.0; pin explicitly rather
+      # than trust whatever ships with the Node version above.
+      - name: Ensure a trusted-publishing-capable npm
+        run: npm install -g npm@latest
+
+      # Required gate (ADR-002 D5): src/auditHash.test.ts runs
+      # @dpdpguard/contract's golden vectors; a failure here means this SDK's
+      # audit-hash implementation has drifted from convex/lib/auditHash.ts.
+      # Never publish if this gate fails, regardless of how small the
+      # triggering change looks.
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish @dpdpguard/server
+        run: npm publish
