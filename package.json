@@ -3,6 +3,10 @@
   "version": "2.0.0",
   "description": "DPDP Guard Server SDK (Node/TypeScript) - typed API client, consent gate, token broker, webhook verifier",
   "main": "dist/index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dpdp-guard-ai/dpdpguard-server-node-sdk"
+  },
   "scripts": {
     "codegen": "node scripts/codegen.mjs",
     "postinstall": "node scripts/codegen.mjs",
