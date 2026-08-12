@@ -35,7 +35,20 @@ export type ApiErrorCode =
 	| "NOT_FOUND"
 	| "UNAUTHORIZED"
 	| "RATE_LIMITED"
-	| "VALIDATION_ERROR";
+	| "VALIDATION_ERROR"
+	// Added in @dpdpguard/contract 1.2.0 for the /mcp/v1 agent surface
+	// (ADR-007); not returned by any /api/v1 endpoint this SDK wraps.
+	| "SCOPE_INSUFFICIENT"
+	| "TOOL_NOT_AVAILABLE"
+	| "ORG_DISABLED"
+	| "APPROVAL_REQUIRED"
+	| "APPROVAL_BACKLOG_FULL"
+	| "PROPOSAL_EXPIRED"
+	| "SECOND_REVIEWER_REQUIRED"
+	| "PROPOSAL_ALREADY_REVIEWED"
+	| "DATA_VOLUME_EXCEEDED"
+	| "PLAN_LIMIT_REACHED"
+	| "AGENT_WRITE_BLOCKED";
 
 /** Thrown by {@link DpdpGuardClient} for any non-2xx `/api/v1` response. */
 export class DpdpGuardApiError extends Error {

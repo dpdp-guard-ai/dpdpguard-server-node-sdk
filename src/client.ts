@@ -221,4 +221,13 @@ export class DpdpGuardClient {
 	revokeNomination(): Promise<{ revoked: boolean }> {
 		return this.request("DELETE", "/api/v1/nomination");
 	}
+
+	// TODO(contract-sync): @dpdpguard/contract 1.1.0-1.5.0 added several
+	// /api/v1 endpoints with no DpdpGuardClient method yet — consent/verify,
+	// consent/gate/decisions, consent/gate/alerts, offline-consent/links,
+	// offline/captures, offline/pos, offline/ivr, retention/due, breaches,
+	// cross-border/transfers. See CHANGELOG.md "[2.1.0] Known gaps" for the
+	// full list and per-endpoint contract version. Not implemented in this
+	// sync — this is a hand-maintained SDK, so new endpoints need their own
+	// follow-up methods, not just a contract bump.
 }
