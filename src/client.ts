@@ -222,7 +222,7 @@ export class DpdpGuardClient {
 		return this.request("DELETE", "/api/v1/nomination");
 	}
 
-	// TODO(contract-sync): @dpdpguard/contract 1.1.0-1.5.0 added several
+	// TODO(contract-sync): @dpdpguard/contract 1.1.0-1.9.0 added several
 	// /api/v1 endpoints with no DpdpGuardClient method yet — consent/verify,
 	// consent/gate/decisions, consent/gate/alerts, offline-consent/links,
 	// offline/captures, offline/pos, offline/ivr, retention/due, breaches,

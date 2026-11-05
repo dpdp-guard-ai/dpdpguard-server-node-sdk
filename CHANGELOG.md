@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-11-05
+
+### Changed
+
+- `@dpdpguard/contract` dependency bumped from `^1.5.0` to `^1.9.0`
+  (OpenAPI `2.8.0` -> `2.23.1`). Every intervening release (`1.6.0`, `1.9.0`;
+  `1.7.0`/`1.8.0` were never published) is additive; the error catalog and
+  audit-hash vectors are unchanged, so this is a minor bump.
+- `src/generated/api-types.ts` regenerated (gitignored; built by `npm run build`).
+- Still no client methods for the new endpoints (consent-status, withdrawals,
+  suppression-list, DSR processor confirmation, consent-portability manifest,
+  observatory, offline SMS withdraw); see the `TODO(contract-sync)` note in
+  `src/client.ts`.
+
+### Verification
+
+- `npm test` (15/15) and `npm run build` pass.
+
 ## [2.1.0] - 2026-08-12
 
 ### Changed
